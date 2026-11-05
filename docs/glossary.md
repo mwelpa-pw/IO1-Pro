@@ -14,13 +14,13 @@
 
 | Pojęcie | Definicja |
 |---|---|
-| Kalendarz | Zbiór wszystkich wydarzeń i bloków pracy użytkownika w czasie |
+| Kalendarz | Zbiór wszystkich wydarzeń, bloków pracy, bloków celów i bloków odpoczynku użytkownika w czasie |
 | Dzień | Jednostka kalendarza, do której przypisany jest kontekst dnia |
 | Kontekst dnia | Bieżące informacje o danym dniu: pogoda, temperatura, aktywność fizyczna, jakość snu, samopoczucie |
 | Dostępność | Stan przedziału czasu w kalendarzu: wolny, zajęty albo chroniony |
 | Wolny | Dostępność, w której agent może planować bloki pracy |
 | Zajęty | Dostępność przedziału, w którym trwa wydarzenie lub blok pracy |
-| Chroniony | Dostępność przedziału, którego agent nie może używać do planowania pracy (np. sen, święta). Ustalany przez agenta na podstawie kontekstu użytkownika i kontekstu dnia albo wskazany przez użytkownika |
+| Chroniony | Dostępność przedziału, którego agent nie może używać do planowania pracy (np. sen, święta). Wskazywany przez użytkownika albo proponowany przez agenta na podstawie kontekstu użytkownika i kontekstu dnia i zatwierdzany przez użytkownika |
 
 ## Wydarzenia
 
@@ -30,18 +30,22 @@
 | Wydarzenie cykliczne | Wydarzenie powtarzające się według reguły (np. co tydzień we wtorek) |
 | Wydarzenie jednorazowe | Wydarzenie występujące tylko raz |
 | Miejsce | Lokalizacja wydarzenia lub bloku pracy |
-| Czas przejścia (czas buforowy) | Czas potrzebny na dojazd lub przygotowanie przed wydarzeniem lub blokiem pracy. Liczony na podstawie miejsca poprzedniej i bieżącej aktywności |
+| Czas przejścia (czas buforowy) | Czas potrzebny na dojazd lub przygotowanie przed wydarzeniem lub blokiem pracy. Wyliczany automatycznie na podstawie miejsca poprzedniej i bieżącej aktywności albo podawany ręcznie przez użytkownika |
 
 ## Taski (zadania)
 
 | Pojęcie | Definicja |
 |---|---|
-| Task (zadanie) | Czynność do wykonania przez użytkownika, zdefiniowana przez szacowany czas, deadline i priorytet. W przeciwieństwie do wydarzenia nie ma z góry narzuconej godziny realizacji |
+| Task (zadanie) | Czynność do wykonania przez użytkownika, zdefiniowana przez szacowany czas, deadline, priorytet i opcjonalnie miejsce. W przeciwieństwie do wydarzenia nie ma z góry narzuconej godziny realizacji |
 | Szacowany czas | Łączny czas potrzebny na ukończenie taska, podany przez użytkownika |
 | Deadline (termin) | Moment, przed którym task musi być ukończony |
 | Priorytet | Waga taska wpływająca na kolejność i porę planowania bloków pracy |
 | Blok pracy | Zaplanowany przez agenta przedział czasu przeznaczony na realizację części taska. Dzieli się na bloki skupienia |
+| Zablokowany blok pracy | Blok pracy, który użytkownik zablokował w obecnym terminie. Rekalkulacja go nie przesuwa |
 | Blok skupienia | Nieprzerwany odcinek pracy wewnątrz bloku pracy, o długości wynikającej z preferencji pracy |
+| Cel | Regularna aktywność bez deadline'u, będąca częścią kontekstu użytkownika (np. trening 3 razy w tygodniu) |
+| Blok celu | Zaplanowany przez agenta przedział czasu na realizację celu. Ma niższy priorytet niż blok pracy |
+| Blok odpoczynku | Zaplanowany przez agenta przedział czasu na odpoczynek poza blokami pracy, zgodny z preferencjami pracy. Nie jest przerwą między blokami skupienia |
 | Metoda pracy | Sposób podziału bloku pracy na bloki skupienia i przerwy (np. Pomodoro) |
 | Checkpoint | Punkt kontrolny po zakończeniu bloku pracy, w którym użytkownik potwierdza, ile faktycznie zrobił (całość, część, nic) i opcjonalnie koryguje szacowany czas |
 | Postęp taska | Stan realizacji taska wynikający z kolejnych checkpointów: czas już przepracowany i pozostały czas |
@@ -52,9 +56,10 @@
 | Pojęcie | Definicja |
 |---|---|
 | Agent | Komponent planujący bloki pracy w czasie wolnym na podstawie tasków, wydarzeń, kontekstu użytkownika i kontekstu dnia |
-| Prompt użytkownika | Wiadomość w języku naturalnym od użytkownika do agenta (np. „nie mam dziś siły”, „przesuń naukę na wieczór”). Agent na jej podstawie aktualizuje kontekst dnia lub kalendarz i może wywołać rekalkulację |
-| Rekalkulacja | Ponowne ułożenie bloków pracy po zmianie w kalendarzu, kontekście dnia, taskach, postępie taska lub po prompcie użytkownika. Jeśli plan nie istnieje, agent proponuje zmianę lub ją odradza |
-| Plan | Układ kalendarza, w którym wszystkie deadline'y są dotrzymane, a wydarzenia użytkownika pozostają niezmienione |
+| Prompt użytkownika | Wiadomość w języku naturalnym od użytkownika do agenta (np. „nie mam dziś siły”, „przesuń naukę na wieczór”). Agent na jej podstawie aktualizuje kontekst dnia lub bloki pracy; jeśli coś zmienił, następuje rekalkulacja |
+| Rekalkulacja | Ponowne przeliczenie planu po zmianie wydarzeń, tasków, przedziałów chronionych, preferencji pracy, postępu taska, kontekstu dnia, po zmianie bloków pracy przez użytkownika lub po prompcie użytkownika. Jeśli są taski do zaplanowania, układa bloki pracy i odpoczynku, a następnie bloki celów; jeśli nie istnieje wykonalny plan, agent proponuje zmianę |
+| Plan | Układ bloków pracy, celów i odpoczynku w kalendarzu, w którym wydarzenia użytkownika pozostają niezmienione |
+| Wykonalny plan | Plan, w którym wszystkie deadline'y są dotrzymane |
 
 ## Model domenowy
 
