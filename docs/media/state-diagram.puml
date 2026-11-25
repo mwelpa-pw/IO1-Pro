@@ -1,0 +1,24 @@
+@startuml
+
+title Cykl życia Zadania
+top to bottom direction
+skinparam nodesep 20
+skinparam ranksep 25
+
+state "W trakcie" as WTrakcie
+state "Zagrożony" as Zagrozony
+state "Ukończony" as Ukonczony
+
+[*] --> Nowy : utworzenie Zadania
+
+Nowy --> Zaplanowany : rekalkulacja\n[znaleziono termin]
+
+Zaplanowany --> Zagrozony : rekalkulacja\n[brak wykonalnego planu]
+Zagrozony --> Zaplanowany : rekalkulacja\n[plan znów wykonalny]
+
+Zaplanowany --> WTrakcie : rozpoczęcie zaplanowanego\nbloku pracy
+
+WTrakcie --> Ukonczony : checkpoint\n[całość wykonana]
+WTrakcie --> Zaplanowany : checkpoint\n[task nieukończony]\n/ aktualizuj pozostały czas
+
+@enduml
