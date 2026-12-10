@@ -1,0 +1,45 @@
+@startuml
+
+title Dodanie taska i rekalkulacja planu (UC-03, UC-08)
+hide footbox
+
+actor "Użytkownik" as User
+participant "System calendarAI" as System
+participant "Agent" as Agent
+
+activate User
+User -> System : Dodaj taska(daneTaska)
+activate System
+
+System -> System : Zapisz taska()
+activate System
+deactivate System
+
+System -> Agent : Rekalkuluj plan(kalendarz, taski, kontekst, preferencje)
+activate Agent
+
+alt Plan wykonalny
+    Agent --> System : Nowy plan(blokiPracy, blokiOdpoczynku, blokiCelów)
+    deactivate Agent
+
+    System -> System : Zapisz plan w kalendarzu()
+    activate System
+    deactivate System
+
+    System --> User : Zaktualizowany kalendarz()
+else Brak wykonalnego planu
+    activate Agent
+    Agent --> System : Brak wykonalnego planu(zagrożoneDeadliney, propozycjeZmian)
+    deactivate Agent
+
+    System -> System : Oznacz zagrożone deadline'y()
+    activate System
+    deactivate System
+
+    System --> User : Ostrzeżenie i propozycje zmian()
+end
+
+deactivate System
+deactivate User
+
+@enduml
